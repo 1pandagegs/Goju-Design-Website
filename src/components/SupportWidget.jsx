@@ -26,6 +26,23 @@ export default function SupportWidget() {
   const [ai, setAi] = useState(false);
   const ref = useRef(null);
 
+  // While the AI chat is open: Escape or a click anywhere outside the chat and the button closes it.
+  useEffect(() => {
+    if (!ai) return;
+    const onKey = (e) => e.key === "Escape" && setAi(false);
+    const onDown = (e) => {
+      const path = e.composedPath();
+      if (path.some((el) => el === ref.current || (el.tagName && el.tagName.toLowerCase() === "elevenlabs-convai"))) return;
+      setAi(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [ai]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
@@ -65,28 +82,29 @@ export default function SupportWidget() {
                 <span className="text-[13px] text-muted">Chat with the team</span>
               </span>
             </a>
-            <button role="menuitem" type="button" onClick={ai ? () => { setAi(false); setOpen(false); } : startAi} className={option}>
+            <button role="menuitem" type="button" onClick={startAi} className={option}>
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-gold"><Sparkles size={19} /></span>
               <span className="flex flex-col">
-                <span className="text-[15px] font-bold text-ink">{ai ? "Close AI chat" : "AI chat"}</span>
-                <span className="text-[13px] text-muted">{ai ? "Hide the Goju assistant" : "Talk or type with Goju, any time"}</span>
+                <span className="text-[15px] font-bold text-ink">AI chat</span>
+                <span className="text-[13px] text-muted">Talk or type with Goju, any time</span>
               </span>
             </button>
           </div>
         )}
         <button
           type="button"
-          aria-label={open ? "Close contact options" : "Contact us"}
-          aria-expanded={open}
+          aria-label={ai ? "Close AI chat" : open ? "Close contact options" : "Contact us"}
+          aria-expanded={open || ai}
           aria-controls="support-tray"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => (ai ? setAi(false) : setOpen((v) => !v))}
           className="flex size-[60px] items-center justify-center rounded-full bg-gold text-night shadow-float transition-transform hover:scale-105"
         >
-          {open ? <X size={24} /> : <Headset size={26} />}
+          {open || ai ? <X size={24} /> : <Headset size={26} />}
         </button>
       </div>
-      {/* Sits above the support button (see .goju-ai in index.css), opened straight away. */}
-      {ai && <elevenlabs-convai class="goju-ai" agent-id={AGENT_ID} default-expanded="true" placement="bottom-right" />}
+      {/* Sits above the support button (see .goju-ai in index.css). always-expanded removes the widget's own
+          minimise, which used to leave a half-open "Need help?" card. The gold button is the one way to close it. */}
+      {ai && <elevenlabs-convai class="goju-ai" agent-id={AGENT_ID} always-expanded="true" placement="bottom-right" />}
     </>
   );
 }
