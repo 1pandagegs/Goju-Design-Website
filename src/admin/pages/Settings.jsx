@@ -173,7 +173,7 @@ function InviteModal({ onClose, onDone }) {
     setBusy(false);
     if (error) return toast("Could not invite", error.message, "error");
     logActivity(profile, `Invited ${f.full_name || email}`);
-    toast("Invite added", `Ask ${f.full_name || email} to open gojudesign.com/admin and create an account with this email.`);
+    toast("Invite added", `Ask ${f.full_name || email} to open admin.gojudesign.com and create an account with this email.`);
     onDone();
   };
   return (

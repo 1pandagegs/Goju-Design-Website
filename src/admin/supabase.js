@@ -18,3 +18,6 @@ export function ago(iso) {
 
 export const slugify = (s) =>
   String(s || "").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 80);
+
+// The public website: the CMS runs on admin.<domain>, the site on <domain>.
+export const SITE_URL = window.location.origin.replace("//admin.", "//");

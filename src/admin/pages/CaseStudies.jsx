@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Briefcase, Eye, Plus, Search, Trash2 } from "lucide-react";
-import { supabase, ago, slugify } from "../supabase";
+import { supabase, ago, slugify, SITE_URL } from "../supabase";
 import { clearSiteCache, logActivity, useSession } from "../session";
 import { useRows, saveOrder } from "../useRows";
 import { Badge, Button, Card, Confirm, Empty, Field, ImageField, ListField, PageHead, PairsField, Spinner, Toggle, cx, imageSrc, useToast } from "../ui";
@@ -47,7 +47,7 @@ export function CaseStudyList() {
   };
   return (
     <>
-      <PageHead title="Case studies" sub="Client projects shown on the Work page and the home page. The order here is the order on the site." actions={<Button variant="primary" icon={Plus} onClick={() => nav("/admin/case-studies/new")}>New case study</Button>} />
+      <PageHead title="Case studies" sub="Client projects shown on the Work page and the home page. The order here is the order on the site." actions={<Button variant="primary" icon={Plus} onClick={() => nav("/case-studies/new")}>New case study</Button>} />
       <div className="mb-4 flex flex-col justify-between gap-3 md:flex-row">
         <Tabs value={tab} onChange={setTab} items={[["all", "All", rows.length], ["published", "Published", rows.filter((r) => r.published).length], ["draft", "Drafts", rows.filter((r) => !r.published).length]]} />
         <SearchBox value={q} onChange={setQ} placeholder="Search case studies" />
@@ -59,7 +59,7 @@ export function CaseStudyList() {
             const src = imageSrc(r.data.cardImage?.key);
             return (
               <div key={r.id} className="flex items-center gap-4 border-b border-line px-4 py-3 last:border-0 hover:bg-paper/60 md:px-6">
-                <Link to={`/admin/case-studies/${r.id}`} className="flex min-w-0 flex-1 items-center gap-4">
+                <Link to={`/case-studies/${r.id}`} className="flex min-w-0 flex-1 items-center gap-4">
                   <span className="block h-14 w-20 shrink-0 overflow-hidden rounded-[8px] bg-sand">{src && <img src={src} alt="" className="size-full object-cover" />}</span>
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-[15px] font-bold">{r.data.name || "Untitled"}</span>
@@ -79,7 +79,7 @@ export function CaseStudyList() {
           })}
         </Card>
       ) : (
-        <Empty icon={Briefcase} title="No case studies here" body="Add your first client project. Save it as a draft until it is ready." action={<Button variant="primary" icon={Plus} onClick={() => nav("/admin/case-studies/new")}>New case study</Button>} />
+        <Empty icon={Briefcase} title="No case studies here" body="Add your first client project. Save it as a draft until it is ready." action={<Button variant="primary" icon={Plus} onClick={() => nav("/case-studies/new")}>New case study</Button>} />
       )}
     </>
   );
@@ -109,7 +109,7 @@ export function CaseStudyEditor() {
   }, [id, isNew]);
 
   if (row === null) return <Spinner />;
-  if (row === false) return <Empty title="Case study not found" action={<Button onClick={() => nav("/admin/case-studies")}>Back to case studies</Button>} />;
+  if (row === false) return <Empty title="Case study not found" action={<Button onClick={() => nav("/case-studies")}>Back to case studies</Button>} />;
 
   const d = row.data;
   const set = (k, v) => setRow((r) => ({ ...r, data: { ...r.data, [k]: v } }));
@@ -129,7 +129,7 @@ export function CaseStudyEditor() {
     logActivity(profile, `${payload.published ? (publish ? "Published" : "Updated") : "Saved draft of"} ${d.name}`);
     toast(payload.published ? "Published" : "Draft saved", payload.published ? `Live on gojudesign.com/work/${slug}` : "Not visible on the site yet.");
     setRow({ ...data, data: { ...blank, ...data.data } });
-    if (isNew) nav(`/admin/case-studies/${data.id}`, { replace: true });
+    if (isNew) nav(`/case-studies/${data.id}`, { replace: true });
   };
 
   const remove = async () => {
@@ -138,19 +138,19 @@ export function CaseStudyEditor() {
     clearSiteCache();
     logActivity(profile, `Deleted ${d.name}`);
     toast("Case study deleted");
-    nav("/admin/case-studies");
+    nav("/case-studies");
   };
 
   return (
     <>
       <PageHead
-        back={() => nav("/admin/case-studies")}
+        back={() => nav("/case-studies")}
         title={d.name || "New case study"}
         badge={<Badge status={row.published ? "published" : "draft"} />}
         sub={row.updated_at ? `Last saved ${ago(row.updated_at).toLowerCase()}` : "Not saved yet"}
         actions={
           <>
-            {row.published && <a href={`/work/${row.slug}`} target="_blank" rel="noreferrer"><Button icon={Eye}>View</Button></a>}
+            {row.published && <a href={`${SITE_URL}/work/${row.slug}`} target="_blank" rel="noreferrer"><Button icon={Eye}>View</Button></a>}
             {row.published ? (
               <>
                 <Button onClick={() => save(false)} loading={busy === "draft"}>Unpublish</Button>

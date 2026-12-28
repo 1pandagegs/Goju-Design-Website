@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Eye, Layers, Plus, Star, Trash2 } from "lucide-react";
-import { supabase, ago, slugify } from "../supabase";
+import { supabase, ago, slugify, SITE_URL } from "../supabase";
 import { clearSiteCache, logActivity, useSession } from "../session";
 import { useRows, saveOrder } from "../useRows";
 import { Badge, Button, Card, Confirm, Empty, Field, IconButton, ImageField, ListField, PageHead, PairsField, Spinner, Toggle, cx, imageSrc, useToast } from "../ui";
@@ -23,14 +23,14 @@ export function ServiceList() {
   };
   return (
     <>
-      <PageHead title="Services" sub="Each service has its own page, packages and FAQ. The order here is the order in the menu and on the Services page." actions={<Button variant="primary" icon={Plus} onClick={() => nav("/admin/services/new")}>New service</Button>} />
+      <PageHead title="Services" sub="Each service has its own page, packages and FAQ. The order here is the order in the menu and on the Services page." actions={<Button variant="primary" icon={Plus} onClick={() => nav("/services/new")}>New service</Button>} />
       {rows.length ? (
         <Card pad={false} className="overflow-hidden">
           {rows.map((r, i) => {
             const src = imageSrc(r.data.listImage?.key);
             return (
               <div key={r.id} className="flex items-center gap-4 border-b border-line px-4 py-3 last:border-0 hover:bg-paper/60 md:px-6">
-                <Link to={`/admin/services/${r.id}`} className="flex min-w-0 flex-1 items-center gap-4">
+                <Link to={`/services/${r.id}`} className="flex min-w-0 flex-1 items-center gap-4">
                   <span className="block h-14 w-20 shrink-0 overflow-hidden rounded-[8px] bg-sand">{src && <img src={src} alt="" className="size-full object-cover" />}</span>
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-[15px] font-bold">{r.data.name || "Untitled"}</span>
@@ -48,7 +48,7 @@ export function ServiceList() {
           })}
         </Card>
       ) : (
-        <Empty icon={Layers} title="No services yet" action={<Button variant="primary" icon={Plus} onClick={() => nav("/admin/services/new")}>New service</Button>} />
+        <Empty icon={Layers} title="No services yet" action={<Button variant="primary" icon={Plus} onClick={() => nav("/services/new")}>New service</Button>} />
       )}
     </>
   );
@@ -96,7 +96,7 @@ export function ServiceEditor() {
   }, [id, isNew]);
 
   if (row === null) return <Spinner />;
-  if (row === false) return <Empty title="Service not found" action={<Button onClick={() => nav("/admin/services")}>Back to services</Button>} />;
+  if (row === false) return <Empty title="Service not found" action={<Button onClick={() => nav("/services")}>Back to services</Button>} />;
   const d = row.data;
   const set = (k, v) => setRow((r) => ({ ...r, data: { ...r.data, [k]: v } }));
   const hasProof = Boolean(d.proof);
@@ -114,7 +114,7 @@ export function ServiceEditor() {
     logActivity(profile, `${publish ? "Updated" : "Saved draft of"} ${d.name}`);
     toast(publish ? "Published" : "Draft saved", publish ? `Live on gojudesign.com/services/${slug}` : "Hidden from the site.");
     setRow({ ...data, data: { ...blank, ...data.data } });
-    if (isNew) nav(`/admin/services/${data.id}`, { replace: true });
+    if (isNew) nav(`/services/${data.id}`, { replace: true });
   };
 
   const remove = async () => {
@@ -122,19 +122,19 @@ export function ServiceEditor() {
     if (error) return toast("Could not delete", error.message, "error");
     clearSiteCache();
     logActivity(profile, `Deleted ${d.name}`);
-    nav("/admin/services");
+    nav("/services");
   };
 
   return (
     <>
       <PageHead
-        back={() => nav("/admin/services")}
+        back={() => nav("/services")}
         title={d.name || "New service"}
         badge={<Badge status={row.published ? "published" : "draft"} />}
         sub={row.updated_at ? `Last saved ${ago(row.updated_at).toLowerCase()}` : "Not saved yet"}
         actions={
           <>
-            {row.published && <a href={`/services/${row.slug}`} target="_blank" rel="noreferrer"><Button icon={Eye}>View</Button></a>}
+            {row.published && <a href={`${SITE_URL}/services/${row.slug}`} target="_blank" rel="noreferrer"><Button icon={Eye}>View</Button></a>}
             <Button onClick={() => save(false)} loading={busy === "draft"}>{row.published ? "Unpublish" : "Save draft"}</Button>
             <Button variant="primary" onClick={() => save(true)} loading={busy === "publish"}>{row.published ? "Publish changes" : "Publish"}</Button>
           </>

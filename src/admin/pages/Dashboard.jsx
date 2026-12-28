@@ -55,8 +55,8 @@ export default function Dashboard() {
         sub="Here is what changed on the website and in your inbox."
         actions={
           <>
-            <Button icon={Upload} onClick={() => nav("/admin/media")}>Upload media</Button>
-            <Button variant="primary" icon={Plus} onClick={() => nav("/admin/case-studies/new")}>New case study</Button>
+            <Button icon={Upload} onClick={() => nav("/media")}>Upload media</Button>
+            <Button variant="primary" icon={Plus} onClick={() => nav("/case-studies/new")}>New case study</Button>
           </>
         }
       />
@@ -68,7 +68,7 @@ export default function Dashboard() {
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_340px]">
-        <Card pad={false} title="Latest enquiries" actions={<Link to="/admin/enquiries" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink hover:underline"><ArrowUpRight size={15} /> Open inbox</Link>}>
+        <Card pad={false} title="Latest enquiries" actions={<Link to="/enquiries" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink hover:underline"><ArrowUpRight size={15} /> Open inbox</Link>}>
           {d.enq.length ? (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-left">
@@ -77,7 +77,7 @@ export default function Dashboard() {
                 </thead>
                 <tbody>
                   {d.enq.map((e) => (
-                    <tr key={e.id} className="cursor-pointer border-t border-line hover:bg-paper/60" onClick={() => nav(`/admin/enquiries?open=${e.id}`)}>
+                    <tr key={e.id} className="cursor-pointer border-t border-line hover:bg-paper/60" onClick={() => nav(`/enquiries?open=${e.id}`)}>
                       <td className="px-6 py-3.5">
                         <div className="flex items-center gap-3">
                           <Avatar name={e.name || "?"} />
@@ -101,9 +101,9 @@ export default function Dashboard() {
           <Card title="Quick actions">
             <div className="flex flex-col gap-2.5">
               {[
-                [Briefcase, "Add a case study", "Show off a new client project", "/admin/case-studies/new"],
-                [MessageSquareQuote, "Add a testimonial", "Paste a client quote", "/admin/testimonials?new=1"],
-                [HelpCircle, "Edit FAQ", "Answer a new common question", "/admin/faq"],
+                [Briefcase, "Add a case study", "Show off a new client project", "/case-studies/new"],
+                [MessageSquareQuote, "Add a testimonial", "Paste a client quote", "/testimonials?new=1"],
+                [HelpCircle, "Edit FAQ", "Answer a new common question", "/faq"],
               ].map(([Icon, t, s, to]) => (
                 <Link key={t} to={to} className="flex items-center gap-3 rounded-[12px] border border-line p-3 hover:border-ink">
                   <span className="flex size-9 items-center justify-center rounded-[8px] bg-sand text-gold-deep"><Icon size={17} /></span>

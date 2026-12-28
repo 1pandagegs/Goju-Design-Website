@@ -5,7 +5,7 @@ import { supabase } from "./supabase";
 import { useSession } from "./session";
 import { Button, Field } from "./ui";
 
-const redirect = () => `${window.location.origin}/admin`;
+const redirect = () => `${window.location.origin}/`;
 
 function Frame({ children }) {
   return (

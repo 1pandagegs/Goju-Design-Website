@@ -16,8 +16,10 @@ import FAQ from "./pages/FAQ";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
-// The CMS is a separate bundle, downloaded only when someone opens /admin.
+// The CMS lives on its own subdomain (admin.gojudesign.com) and is a separate bundle.
+// On the main domain there is no CMS route at all, so visitors cannot reach it.
 const AdminApp = lazy(() => import("./admin/AdminApp"));
+const isCmsHost = typeof window !== "undefined" && window.location.hostname.startsWith("admin.");
 
 // Addresses from the previous site, sent to their closest page on the new one.
 const redirects = {
@@ -36,17 +38,17 @@ const redirects = {
 };
 
 export default function App() {
+  if (isCmsHost)
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+        <Routes>
+          <Route path="/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    );
   return (
     <ModalProvider>
       <Routes>
-        <Route
-          path="/admin/*"
-          element={
-            <Suspense fallback={<div className="min-h-screen bg-night" />}>
-              <AdminApp />
-            </Suspense>
-          }
-        />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />

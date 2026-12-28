@@ -2,16 +2,16 @@ import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Briefcase, ExternalLink, HelpCircle, Image, Inbox, LayoutGrid, Layers, LogOut, Menu, MessageSquareQuote, Palette, Settings, Users, X } from "lucide-react";
 import { img } from "../data/images";
-import { supabase } from "./supabase";
+import { SITE_URL, supabase } from "./supabase";
 import { useSession } from "./session";
 import { cx } from "./ui";
 
 const NAV = [
-  [null, [["Dashboard", "/admin", LayoutGrid]]],
-  ["Content", [["Case studies", "/admin/case-studies", Briefcase], ["Services", "/admin/services", Layers], ["Team", "/admin/team", Users], ["Testimonials", "/admin/testimonials", MessageSquareQuote], ["FAQ", "/admin/faq", HelpCircle]]],
-  ["Library", [["Media", "/admin/media", Image], ["Brand kit", "/admin/brand-kit", Palette]]],
-  ["Inbox", [["Enquiries", "/admin/enquiries", Inbox]]],
-  ["Account", [["Settings", "/admin/settings", Settings]]],
+  [null, [["Dashboard", "/", LayoutGrid]]],
+  ["Content", [["Case studies", "/case-studies", Briefcase], ["Services", "/services", Layers], ["Team", "/team", Users], ["Testimonials", "/testimonials", MessageSquareQuote], ["FAQ", "/faq", HelpCircle]]],
+  ["Library", [["Media", "/media", Image], ["Brand kit", "/brand-kit", Palette]]],
+  ["Inbox", [["Enquiries", "/enquiries", Inbox]]],
+  ["Account", [["Settings", "/settings", Settings]]],
 ];
 
 export const initials = (s = "") => s.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "G";
@@ -39,7 +39,7 @@ function Sidebar({ newCount, onNavigate }) {
               <NavLink
                 key={to}
                 to={to}
-                end={to === "/admin"}
+                end={to === "/"}
                 onClick={onNavigate}
                 className={({ isActive }) => cx("flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-[14px] font-semibold transition", isActive ? "bg-ink text-cream" : "text-sand/85 hover:bg-ink/60 hover:text-cream")}
               >
@@ -94,7 +94,7 @@ export default function Shell({ children }) {
             <Menu size={20} />
           </button>
           <span className="flex-1" />
-          <a href="/" target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-[10px] border border-line px-3 text-[13px] font-semibold text-ink hover:border-ink">
+          <a href={SITE_URL} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-[10px] border border-line px-3 text-[13px] font-semibold text-ink hover:border-ink">
             <ExternalLink size={15} /> View site
           </a>
           <Avatar name={name} dark />
