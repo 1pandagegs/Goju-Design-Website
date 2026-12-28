@@ -68,3 +68,17 @@
     @apply border-gold-deep;
   }
 }
+
+/* ElevenLabs AI chat: keep the widget's area above the support button so the two never overlap. */
+elevenlabs-convai.goju-ai {
+  position: fixed !important;
+  inset: 0 0 88px 0 !important;
+  z-index: 1000;
+  pointer-events: none;
+  transform: translate(0);
+}
+@media (min-width: 1024px) {
+  elevenlabs-convai.goju-ai {
+    inset: 0 16px 108px 0 !important;
+  }
+}

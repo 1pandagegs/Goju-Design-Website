@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
-import Icon from "./Icon";
+import SupportWidget from "./SupportWidget";
 import { Button } from "./ui";
-import { whatsappLink } from "../data/site";
 import { PageMeta } from "../lib/seo";
 import { useContent } from "../lib/content";
 
@@ -107,15 +106,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <a
-        href={whatsappLink()}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat with us on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 flex size-[60px] items-center justify-center rounded-full bg-gold text-night shadow-float transition-transform hover:scale-105 lg:bottom-8 lg:right-10"
-      >
-        <Icon name="whatsapp" size={26} />
-      </a>
+      <SupportWidget />
       <CookieBanner />
     </div>
   );
