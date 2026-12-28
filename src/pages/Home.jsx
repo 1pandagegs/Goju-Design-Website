@@ -4,6 +4,8 @@ import Icon from "../components/Icon";
 import { ArrowLink, Button, Label, Picture, SectionHeader, Status } from "../components/ui";
 import { ScreensPanel } from "../components/product";
 import { CaseCard, ServiceCard } from "../components/sections";
+import { WorkflowCard } from "../components/automation";
+import { openAiChat } from "../lib/aiChat";
 import { useModals } from "../components/modals/ModalContext";
 import { useContent } from "../lib/content";
 import { whatsappLink } from "../data/site";
@@ -121,6 +123,38 @@ function WhatWeDo() {
         </div>
         <div className="md:hidden">
           <ArrowLink to="/services">All services</ArrowLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// AI automation gets its own band: what we have built, and the agent visitors can try right now.
+function AiAutomation() {
+  const { getService } = useContent();
+  const ai = getService("ai-automation");
+  const workflows = ai?.workflows || [];
+  if (!ai) return null;
+  return (
+    <section className="bg-night">
+      <div className="wrap section flex flex-col gap-10 lg:gap-14">
+        <SectionHeader
+          dark
+          label="AI automation"
+          title="Automation we run on ourselves first."
+          intro={`${workflows.length ? `${workflows.length} AI workflows and agents, built by us. ` : ""}They score our leads, sort our inbox, read our invoices and draft our content. We build the same for you.`}
+          link={<span className="hidden md:inline-flex"><ArrowLink dark to={`/services/${ai.slug}`}>AI & automation</ArrowLink></span>}
+        />
+        {workflows.length > 0 && (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {workflows.slice(0, 8).map((w) => (
+              <WorkflowCard key={w[0]} workflow={w} dark />
+            ))}
+          </div>
+        )}
+        <div className="flex flex-wrap gap-x-[14px] gap-y-3">
+          <Button variant="gold" icon="arrow" onClick={openAiChat}>Talk to the Goju agent</Button>
+          <Button variant="onDark" icon="arrow" to="/work?filter=automation">See the case studies</Button>
         </div>
       </div>
     </section>
@@ -277,6 +311,7 @@ export default function Home() {
       <Clients />
       <SelectedWork />
       <WhatWeDo />
+      <AiAutomation />
       <HowWeWork />
       <MadeByGoju />
       <Testimonials />

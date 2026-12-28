@@ -273,7 +273,7 @@ export const services = [
     ],
     listPrice: "Custom quote",
     listImage: { key: "automationFlow", label: "Illustration / automation flow" },
-    seenIn: "Seen in: our internal lead system",
+    seenIn: "Seen in: our studio operations, AI assistants and content studio",
     heroDesc:
       "AI agents and automations that take repetitive work off your team. We built and run our own lead generation system, so we build from experience.",
     heroImage: { key: "automationFlow", label: "Illustration / automation flow" },
@@ -320,6 +320,22 @@ export const services = [
       title: "We run this on ourselves.",
       body: "Our own lead generation system finds and organises prospects for Goju every week. When we build one for you, it starts from what already works for us.",
     },
+    related: ["goju-studio-operations", "goju-ai-assistants", "goju-content-studio"],
+    // The workflow library: every automation we have built, from our n8n workspace.
+    workflows: [
+      ["Goju voice agent", "Live", "Talk or type with Goju from the support button on this site. Built on ElevenLabs."],
+      ["Lead qualifier", "In-house", "Scores each enquiry from 0 to 100, tags it hot, warm or cold and suggests the next step."],
+      ["Inbox sorter", "In-house", "Labels Gmail as Client work, Money, Job leads, Newsletters, Notifications or Personal."],
+      ["Invoice reader", "In-house", "Reads a PDF invoice into a table: vendor, number, dates, currency and totals."],
+      ["Meeting notes to tasks", "In-house", "Turns meeting notes into action items with an owner, a due date and a priority."],
+      ["Upwork job finder", "In-house", "Scores a job post for fit, flags risks and drafts a proposal opener."],
+      ["Content repurposer", "In-house", "One long piece in, a LinkedIn post, X thread, Instagram caption and WhatsApp broadcast out."],
+      ["Brand content studio", "In-house", "A brand brief becomes five planned posts for the week, drawn in the brand colours."],
+      ["AI ad studio", "In-house", "A product brief becomes a short vertical video ad concept and a generated ad image."],
+      ["Image to 3D", "In-house", "Turns a single picture into a downloadable 3D model with Meshy."],
+      ["WhatsApp order assistant", "Demo", "Takes food orders in a WhatsApp chat, confirms the total and saves each order."],
+      ["Docs support chatbot", "Demo", "A website chat that answers only from a business's own help docs."],
+    ],
     faq: [
       [
         "Is my business too small for AI?",

@@ -54,7 +54,7 @@ export default function CaseStudy() {
         <div className="wrap section flex flex-col gap-6 lg:flex-row lg:gap-20">
           <div className="flex shrink-0 flex-col gap-3 lg:w-[340px]">
             <Label>The brief</Label>
-            <h2 className="t-h2 text-ink">What they needed.</h2>
+            <h2 className="t-h2 text-ink">{study.briefTitle || "What they needed."}</h2>
           </div>
           <p className="t-h3 font-medium text-ink">{study.brief}</p>
         </div>
@@ -93,8 +93,8 @@ export default function CaseStudy() {
       <section className="bg-night">
         <div className="wrap section flex flex-col gap-10 lg:gap-14">
           <div className="flex flex-col gap-3">
-            <Label dark>Results</Label>
-            <h2 className="t-h1 text-cream">What changed.</h2>
+            <Label dark>{study.resultsLabel || "Results"}</Label>
+            <h2 className="t-h1 text-cream">{study.resultsTitle || "What changed."}</h2>
           </div>
           <div className="grid gap-8 md:grid-cols-3 md:gap-6">
             {study.results.map(([n, label]) => (

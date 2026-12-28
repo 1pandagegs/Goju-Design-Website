@@ -3,6 +3,8 @@ import Icon from "../components/Icon";
 import { Breadcrumb, Button, CheckItem, Label, Picture } from "../components/ui";
 import { CaseCard, FaqSection } from "../components/sections";
 import { useModals } from "../components/modals/ModalContext";
+import { WorkflowCard } from "../components/automation";
+import { openAiChat } from "../lib/aiChat";
 import { useContent } from "../lib/content";
 import { whatsappLink } from "../data/site";
 import NotFound from "./NotFound";
@@ -62,6 +64,26 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
+
+      {s.workflows?.length > 0 && (
+        <section className="wrap section flex flex-col gap-10 lg:gap-14">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="flex flex-col gap-4">
+              <Label>Workflow library</Label>
+              <h2 className="t-h1 max-w-[820px] text-ink">What we have already built.</h2>
+              <p className="t-body-l max-w-[640px] text-muted">
+                Every automation we have built. In-house ones run Goju. Demos show the same build for another kind of business.
+              </p>
+            </div>
+            <Button variant="secondary" icon="arrow" onClick={openAiChat}>Talk to the Goju agent</Button>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {s.workflows.map((w) => (
+              <WorkflowCard key={w[0]} workflow={w} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="wrap section flex flex-col gap-10 lg:gap-14">
         <div className="flex flex-col gap-4">

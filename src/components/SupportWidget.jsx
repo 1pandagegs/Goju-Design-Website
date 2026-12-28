@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Headset, Sparkles, X } from "lucide-react";
+import { AI_CHAT_EVENT } from "../lib/aiChat";
 import Icon from "./Icon";
 import { whatsappLink } from "../data/site";
 
@@ -42,6 +43,13 @@ export default function SupportWidget() {
     setAi(true);
     setOpen(false);
   };
+
+  // Other parts of the site (for example the AI service page) can open the AI chat.
+  useEffect(() => {
+    const onOpen = () => startAi();
+    window.addEventListener(AI_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(AI_CHAT_EVENT, onOpen);
+  }, []);
 
   const option = "flex w-full items-center gap-3 rounded-[12px] p-3 text-left transition hover:bg-sand";
   return (

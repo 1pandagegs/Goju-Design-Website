@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ArrowLink, Label, Picture, Status } from "../components/ui";
 import { ScreensPanel } from "../components/product";
 import { CaseCard, PageHeader } from "../components/sections";
@@ -10,13 +11,15 @@ const filters = [
   ["websites", "Websites"],
   ["social", "Social media & content"],
   ["brand", "Brand & design"],
+  ["automation", "AI & automation"],
   ["products", "Products"],
 ];
 
 export default function Work() {
   const { caseStudies } = useContent();
   const { openWaitlist } = useModals();
-  const [filter, setFilter] = useState("all");
+  const [params] = useSearchParams();
+  const [filter, setFilter] = useState(() => (filters.some(([id]) => id === params.get("filter")) ? params.get("filter") : "all"));
   const clients = filter === "all" ? caseStudies : caseStudies.filter((c) => c.filters.includes(filter));
   const showProducts = ["all", "brand", "products"].includes(filter);
 

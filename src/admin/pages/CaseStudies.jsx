@@ -6,7 +6,7 @@ import { clearSiteCache, logActivity, useSession } from "../session";
 import { useRows, saveOrder } from "../useRows";
 import { Badge, Button, Card, Confirm, Empty, Field, ImageField, ListField, PageHead, PairsField, Spinner, Toggle, cx, imageSrc, useToast } from "../ui";
 
-const FILTERS = [["websites", "Websites"], ["social", "Social media & content"], ["brand", "Brand & design"], ["products", "Products"]];
+const FILTERS = [["websites", "Websites"], ["social", "Social media & content"], ["brand", "Brand & design"], ["automation", "AI & automation"], ["products", "Products"]];
 
 export function Tabs({ value, onChange, items }) {
   return (
