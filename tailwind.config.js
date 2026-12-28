@@ -14,6 +14,9 @@ export default {
         line: "#e1dacb",
         muted: "#6d6d6d",
         danger: "#b3261e",
+        "danger-soft": "#f7e3e1",
+        success: "#2f7d52",
+        "success-soft": "#e4f0e8",
       },
       fontFamily: {
         sans: ['"Montserrat"', "system-ui", "sans-serif"],

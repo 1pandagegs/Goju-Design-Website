@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import { ModalProvider } from "./components/modals/ModalContext";
@@ -14,6 +15,9 @@ import Contact from "./pages/Contact";
 import FAQ from "./pages/FAQ";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
+
+// The CMS is a separate bundle, downloaded only when someone opens /admin.
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 // Addresses from the previous site, sent to their closest page on the new one.
 const redirects = {
@@ -35,6 +39,14 @@ export default function App() {
   return (
     <ModalProvider>
       <Routes>
+        <Route
+          path="/admin/*"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-night" />}>
+              <AdminApp />
+            </Suspense>
+          }
+        />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />

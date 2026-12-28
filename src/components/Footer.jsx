@@ -3,7 +3,7 @@ import Logo from "./Logo";
 import Icon from "./Icon";
 import { Button } from "./ui";
 import { navLinks, socials, whatsappLink, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data/site";
-import { services } from "../data/services";
+import { useContent } from "../lib/content";
 
 // Web/Chevron band: gold ends pointing into a sand middle, with a chevron-shaped gap that shows the footer behind it.
 function ChevronBand() {
@@ -32,7 +32,9 @@ function SocialLinks() {
   const items = [
     ["instagram", socials.instagram, "Instagram"],
     ["linkedin", socials.linkedin, "LinkedIn"],
-  ];
+    ["tiktok", socials.tiktok, "TikTok"],
+    ["youtube", socials.youtube, "YouTube"],
+  ].filter(([, href]) => href);
   return (
     <div className="flex gap-[10px]">
       {items.map(([icon, href, label]) => (
@@ -63,6 +65,7 @@ function Column({ title, children, className = "" }) {
 const linkCls = "t-body text-cream hover:text-gold transition-colors";
 
 export default function Footer() {
+  const { services } = useContent();
   return (
     <footer className="bg-night">
       <div className="wrap flex flex-col gap-8 pb-12 pt-16 lg:gap-16 lg:pt-24">

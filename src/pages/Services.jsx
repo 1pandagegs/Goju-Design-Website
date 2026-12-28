@@ -1,11 +1,13 @@
 import Icon from "../components/Icon";
 import { ArrowLink, Button, CheckItem, Label, Picture } from "../components/ui";
 import { FaqList, PageHeader } from "../components/sections";
-import { services, servicePackages } from "../data/services";
+import { servicePackages } from "../data/services";
+import { useContent } from "../lib/content";
 import { servicesTeaser } from "../data/faq";
 import { whatsappLink } from "../data/site";
 
 export default function Services() {
+  const { services } = useContent();
   return (
     <>
       <PageHeader

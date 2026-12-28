@@ -3,15 +3,16 @@ import { Link, useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import { Breadcrumb, Label, Picture, Status } from "../components/ui";
 import Lightbox from "../components/modals/Lightbox";
-import { getCaseStudy } from "../data/work";
+import { useContent } from "../lib/content";
 import NotFound from "./NotFound";
 
 export default function CaseStudy() {
+  const { getCaseStudy, caseStudies } = useContent();
   const { slug } = useParams();
   const study = getCaseStudy(slug);
   const [lightbox, setLightbox] = useState(null);
   if (!study) return <NotFound />;
-  const next = getCaseStudy(study.next);
+  const next = getCaseStudy(study.next) || caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
   const g = study.gallery;
 
   return (
@@ -106,10 +107,12 @@ export default function CaseStudy() {
         </div>
       </section>
 
-      <section className="wrap section flex flex-col items-center gap-7 text-center lg:px-[240px]">
-        <blockquote className="t-h2 text-ink">{study.quote}</blockquote>
-        <p className="t-body text-muted">{study.quoteBy}</p>
-      </section>
+      {study.quote && (
+        <section className="wrap section flex flex-col items-center gap-7 text-center lg:px-[240px]">
+          <blockquote className="t-h2 text-ink">{study.quote}</blockquote>
+          <p className="t-body text-muted">{study.quoteBy}</p>
+        </section>
+      )}
 
       <Link to={`/work/${next.slug}`} className="group block bg-paper">
         <div className="wrap flex items-center justify-between gap-6 py-12 lg:py-16">

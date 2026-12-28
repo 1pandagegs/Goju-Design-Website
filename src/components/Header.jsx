@@ -5,11 +5,12 @@ import Logo from "./Logo";
 import Icon from "./Icon";
 import { Button } from "./ui";
 import { navLinks, EMAIL } from "../data/site";
-import { services } from "../data/services";
+import { useContent } from "../lib/content";
 import { useModals } from "./modals/ModalContext";
 
 // Overlay / Services menu (nav hover)
 function ServicesMenu({ onClose }) {
+  const { services } = useContent();
   return (
     <div className="absolute inset-x-0 top-full z-40 hidden lg:block">
       <div className="fixed inset-x-0 bottom-0 top-[88px] bg-night/40" onMouseEnter={onClose} aria-hidden="true" />
@@ -48,6 +49,7 @@ function ServicesMenu({ onClose }) {
 
 // Mobile / Menu open
 function MobileMenu({ onClose, onStart }) {
+  const { services } = useContent();
   const [servicesOpen, setServicesOpen] = useState(true);
   return createPortal(
     <div className="fixed inset-0 z-[65] flex flex-col overflow-y-auto bg-night px-5 pb-8 lg:hidden animate-fade-in" role="dialog" aria-modal="true" aria-label="Menu">

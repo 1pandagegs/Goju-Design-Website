@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { FaqList, PageHeader } from "../components/sections";
-import { faqGroups } from "../data/faq";
+import { useContent } from "../lib/content";
 
 export default function FAQ() {
-  const [active, setActive] = useState(faqGroups[0].id);
+  const { faqGroups } = useContent();
+  const [active, setActive] = useState(faqGroups[0]?.id);
 
   // Highlight the sidebar entry for the group currently in view.
   useEffect(() => {
@@ -16,7 +17,7 @@ export default function FAQ() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [faqGroups]);
 
   return (
     <>

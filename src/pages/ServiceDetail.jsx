@@ -3,12 +3,12 @@ import Icon from "../components/Icon";
 import { Breadcrumb, Button, CheckItem, Label, Picture } from "../components/ui";
 import { CaseCard, FaqSection } from "../components/sections";
 import { useModals } from "../components/modals/ModalContext";
-import { getService } from "../data/services";
-import { getCaseStudy } from "../data/work";
+import { useContent } from "../lib/content";
 import { whatsappLink } from "../data/site";
 import NotFound from "./NotFound";
 
 export default function ServiceDetail() {
+  const { getService, getCaseStudy } = useContent();
   const { slug } = useParams();
   const { openBooking } = useModals();
   const s = getService(slug);

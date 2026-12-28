@@ -5,8 +5,7 @@ import { ArrowLink, Button, Label, Picture, SectionHeader, Status } from "../com
 import { ScreensPanel } from "../components/product";
 import { CaseCard, ServiceCard } from "../components/sections";
 import { useModals } from "../components/modals/ModalContext";
-import { caseStudies } from "../data/work";
-import { services } from "../data/services";
+import { useContent } from "../lib/content";
 import { whatsappLink } from "../data/site";
 import { img } from "../data/images";
 
@@ -72,6 +71,7 @@ function Clients() {
 }
 
 function SelectedWork() {
+  const { caseStudies } = useContent();
   const { openStart } = useModals();
   return (
     <section className="wrap section flex flex-col gap-10 lg:gap-16">
@@ -104,6 +104,7 @@ function SelectedWork() {
 }
 
 function WhatWeDo() {
+  const { services } = useContent();
   return (
     <section className="bg-paper">
       <div className="wrap section flex flex-col gap-10 lg:gap-16">
@@ -198,14 +199,10 @@ function MadeByGoju() {
   );
 }
 
-const testimonials = [
-  ["“I love the website. It feels contemporary and premium, and it tells our story perfectly.”", "Engr Abuba Sahabi", "CEO, AS5 Group", "client-as5"],
-  ["“The website is perfect. It represents Sabali exactly, and the move to hard code did not miss a single detail.”", "Abdullahi Junaid", "CEO, Sabali Limited", "client-sabali"],
-  ["“I was super impressed with how the whole podcast was coordinated and delivered, from production to content management and distribution.”", "Gina", "Host, A Message For Her", "client-amfh"],
-];
 
 // "What clients say" carousel: advances every 7 seconds and pauses while hovered or focused.
 function Testimonials() {
+  const { testimonials } = useContent();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const go = (d) => setI((v) => (v + d + testimonials.length) % testimonials.length);
@@ -214,7 +211,7 @@ function Testimonials() {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => setI((v) => (v + 1) % testimonials.length), 7000);
     return () => clearTimeout(t);
-  }, [i, paused]);
+  }, [i, paused, testimonials.length]);
 
   return (
     <section

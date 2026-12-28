@@ -3,7 +3,7 @@ import { ArrowLink, Label, Picture, Status } from "../components/ui";
 import { ScreensPanel } from "../components/product";
 import { CaseCard, PageHeader } from "../components/sections";
 import { useModals } from "../components/modals/ModalContext";
-import { caseStudies } from "../data/work";
+import { useContent } from "../lib/content";
 
 const filters = [
   ["all", "All"],
@@ -14,6 +14,7 @@ const filters = [
 ];
 
 export default function Work() {
+  const { caseStudies } = useContent();
   const { openWaitlist } = useModals();
   const [filter, setFilter] = useState("all");
   const clients = filter === "all" ? caseStudies : caseStudies.filter((c) => c.filters.includes(filter));

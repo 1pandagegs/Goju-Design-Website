@@ -5,13 +5,14 @@ import { PageHeader } from "../components/sections";
 import { Field } from "../components/forms";
 import { budgetOptions, isEmail, sendToStudio } from "../lib/forms";
 import { useModals } from "../components/modals/ModalContext";
-import { services } from "../data/services";
+import { useContent } from "../lib/content";
 import { whatsappLink, EMAIL, PHONE_DISPLAY } from "../data/site";
 
 const empty = { name: "", email: "", phone: "+234 ", company: "", service: "", budget: "", details: "" };
 
 // Validates and sends the "Send a brief" form, showing the error state from the design.
 function BriefForm() {
+  const { services } = useContent();
   const { showToast } = useModals();
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});

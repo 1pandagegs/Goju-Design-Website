@@ -6,6 +6,7 @@ import Icon from "./Icon";
 import { Button } from "./ui";
 import { whatsappLink } from "../data/site";
 import { PageMeta } from "../lib/seo";
+import { useContent } from "../lib/content";
 
 const COOKIE_KEY = "goju-cookie-choice";
 
@@ -93,6 +94,7 @@ function ScrollManager() {
 }
 
 export default function Layout() {
+  useContent(); // re-render header and footer when CMS settings arrive
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollManager />
